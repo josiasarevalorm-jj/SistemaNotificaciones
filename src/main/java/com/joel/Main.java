@@ -2,7 +2,6 @@ package com.joel;
 
 public class Main {
     public static void main(String[] args) {
-        // 1. Crear 2 notificaciones de cada tipo usando polimorfismo (tipo Notificacion)
         Notificacion ne1 = new NotificacionEmail("juan@mail.com", "Recordatorio de pago", "Juan", "Su pago esta pendiente", "29/11/2026");
         Notificacion ne2 = new NotificacionEmail("maria_mail.com", "Promocion", "Maria", "Tenemos ofertas para ti", "29/11/2026");
 
@@ -12,7 +11,6 @@ public class Main {
         Notificacion np1 = new NotificacionPush("Josefa", "Nueva actualizacion disponible", "29/11/2026", "Device-ABC123", "MiApp");
         Notificacion np2 = new NotificacionPush("Josias", "Tienes una nueva notificacion", "29/11/2026", "Device-XYZ2789", "OtraApp");
 
-        // 2. Enviar individualmente y calcular manualmente exitosos y fallidos
         int aceptados = 0;
         int rechazados = 0;
 
@@ -64,7 +62,6 @@ public class Main {
             rechazados++;
         }
 
-        // 3. Mostrar estadisticas y costo total de envio
         System.out.println("\n-------- Estadisticas --------");
         System.out.println("Total notificaciones: " + (aceptados + rechazados));
         System.out.println("Enviadas exitosamente: " + aceptados);
@@ -75,7 +72,7 @@ public class Main {
                 np1.obtenerCostoEnvio() + np2.obtenerCostoEnvio();
         System.out.println("Costo total de envio: $" + total);
 
-        // 4. Mostrar solo las notificaciones con costo > 0 (verificando cada una)
+
         System.out.println("\n-------- Notificaciones con costo > 0 --------");
         if (ne1.obtenerCostoEnvio() > 0) {
             System.out.println(ne1.mostrarInfo());
